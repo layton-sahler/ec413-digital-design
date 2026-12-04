@@ -1,0 +1,28 @@
+testbench code that displays all functionality
+ R2 = 0; R3 = 0; ALUOp = OP_MOV;
+ // MOV, NOT, OR, AND with random values
+ #10 ALUOp = OP_MOV; R2 = $urandom; R3 = $urandom;
+ #10 ALUOp = OP_NOT; R2 = $urandom; R3 = $urandom;
+ #10 ALUOp = OP_OR; R2 = $urandom; R3 = $urandom;
+ #10 ALUOp = OP_AND; R2 = $urandom; R3 = $urandom;
+ // ADD
+ #10 ALUOp = OP_ADD; R2 = 0; R3 = 0;
+ #10 ALUOp = OP_ADD; R2 = 3; R3 = 4; // small values
+ #10 ALUOp = OP_ADD; R2 = MAX_POS; R3 = 1; // signed overflow
+ #10 ALUOp = OP_ADD; R2 = ALL_ONES; R3 = 1; // carry out, result 0
+ #10 ALUOp = OP_ADD; R2 = MIN_NEG; R3 = MIN_NEG; // negative overflow
+ #10 ALUOp = OP_ADD; R2 = 5; R3 = ALL_ONES; // positive + negative
+ #10 ALUOp = OP_ADD; R2 = ALL_ONES - 4; R3 = 9; // negative + positive
+ #10 ALUOp = OP_ADD; R2 = MAX_POS - 10; R3 = 3; // big values, no overflow
+ // SUB
+ #10 ALUOp = OP_SUB; R2 = 7; R3 = 7; // same values
+ #10 ALUOp = OP_SUB; R2 = 9; R3 = 4; // positive difference
+ #10 ALUOp = OP_SUB; R2 = 4; R3 = 9; // negative difference
+ #10 ALUOp = OP_SUB; R2 = 123; R3 = 0; // subtract 0
+ #10 ALUOp = OP_SUB; R2 = 0; R3 = 123;
+ #10 ALUOp = OP_SUB; R2 = MIN_NEG; R3 = 1; // overflow
+ #10 ALUOp = OP_SUB; R2 = MAX_POS; R3 = ALL_ONES; // overflow
+ // 100 random operations (MOV, NOT, ADD, SUB, OR, AND)
+ for (k = 0; k < 100; k = k + 1) begin
+ #10 ALUOp = $urandom % 6; R2 = $urandom; R3 = $urandom;
+ end
