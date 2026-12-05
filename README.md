@@ -13,7 +13,7 @@ Verilog coursework from Boston University's EC413, written in Vivado. This repo 
 | [`pipelined-datapath/`](pipelined-datapath) | 3-stage pipelined register/ALU datapath | Write select and enable carried through each pipeline stage |
 | [`forwarding.md`](forwarding.md) | Write-up of data forwarding I added to a course-provided pipelined CPU | Design notes only, no code |
 
-## 64b-adders-rca-vs-csa/
+## adders/
 
 Built from a 1-bit full adder constructed from AND, OR, and NOT gates, then scaled up with `generate`:
 
