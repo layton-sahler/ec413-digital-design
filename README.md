@@ -55,18 +55,6 @@ Uses course-provided modules (not included): `nbit_reg`, `nbit_register_file`, a
 
 **Tests:** register file alone, then the full pipeline, checking that values move one stage per clock cycle, plus corner cases such as adding 1 to the largest positive value.
 
-## forwarding.md
-
-In a later lab I added data forwarding to a course-provided 5-stage pipelined MIPS CPU. The pipeline and hazard logic came with the lab, so no code is posted. I wrote:
-
-- A forwarding unit comparing the ID/EX source registers against the EX/MEM and MEM/WB destinations
-- Priority for the most recent result (EX/MEM over MEM/WB)
-- Suppression of forwarding from register `$0`
-- Gating of forwarding on each stage's register-write enable
-- Forwarded values for store data as well as ALU operands
-
-Verified by waveform: the ALU operand is replaced with the forwarded value when a dependent instruction follows closely.
-
 ## Tools
 
 Vivado (simulation). Waveforms are screenshots from the Vivado simulator.
